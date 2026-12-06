@@ -378,32 +378,25 @@ export default function AboutPage() {
               <div className="mt-5 md:mt-7 space-y-3 md:space-y-5 text-base leading-8 text-[#626B78]">
 
                 <p>
-                  With a professional background in enterprise softwares,
-                  technical consulting, and digital developments, Pedro
-                  founded Ascend Business Systems with a vision of
-                  helping businesses turn their challenges and ideas
-                  into practical solutions.
+                  With a background in business operations and service
+                  management, Pedro Echeverría spent several years working
+                  with businesses to improve internal processes, manage
+                  service delivery, and identify opportunities for growth.
                 </p>
 
                 <p>
-                  His experience across different industries and
-                  professional roles has shaped an approach that
-                  combines business understanding, technical knowledge,
-                  communication, and practical problem-solving.
+                  Throughout his professional journey, he developed a
+                  strong interest in entrepreneurship, organizational
+                  development, and emerging technologies. His exposure
+                  to different business environments gave him an
+                  appreciation for the challenges organizations face
+                  when adapting to change and scaling their operations.
                 </p>
 
                 <p>
-                  Through Ascend, his goal is to create a flexible
-                  solutions partner where businesses can explore
-                  opportunities, access relevant expertise, and find
-                  support that aligns with their unique requirements.
-                </p>
-
-                <p>
-                  He believes that meaningful progress begins with
-                  understanding the people and businesses behind every
-                  challenge, then bringing together the right ideas,
-                  capabilities, and resources to move forward.
+                  These experiences eventually inspired him to establish
+                  Ascend Business Systems, bringing together his
+                  interests in business, innovation, and entrepreneurship.
                 </p>
 
               </div>
