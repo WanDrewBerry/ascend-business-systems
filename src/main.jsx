@@ -1,15 +1,21 @@
 
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 
-import './index.css'
-import './styles/variable.css'
-import './styles/global.css'
-import './App.css'
+import App from "./App.jsx";
 
-createRoot(document.getElementById('root')).render(
+// Self-hosted variable font
+import "@fontsource-variable/dm-sans";
+
+import "./index.css";
+import "./styles/variable.css";
+import "./styles/global.css";
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
+);

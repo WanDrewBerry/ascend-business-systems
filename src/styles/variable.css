@@ -1,25 +1,33 @@
 
 :root {
-  /* Ascend Business Systems brand */
-  --brand-primary: #20252f;
-  --brand-secondary: #626b78;
-  --brand-accent: #b8945a;
+  /* ========================================
+     ASCEND BUSINESS SYSTEMS — BRAND COLORS
+  ======================================== */
 
-  /* Backgrounds */
-  --brand-background: #ffffff;
-  --brand-surface: #f7f8fa;
+  --brand-navy: #10264A;
+  --brand-blue: #038DCA;
+  --brand-blue-hover: #0276AA;
 
-  /* Text */
-  --brand-text: #20252f;
-  --brand-text-muted: #626b78;
+  /* Accessible text and interactive colors */
+  --brand-blue-accessible: #0276AA;
+  --brand-blue-accessible-hover: #025E8A;
 
-  /* Borders */
-  --brand-border: #e5e7eb;
+  --brand-background: #FAF9F6;
+  --brand-surface: #FFFFFF;
+  --brand-muted: #626B78;
+  --brand-border: #E7E3DC;
+  --brand-light-blue: #EAF5FA;
 
-  /* Layout */
-  --container-width: 1280px;
+  /* ========================================
+     LAYOUT
+  ======================================== */
+
+  --container-width: 72rem;
   --section-spacing: 6rem;
 
-  /* Corners */
+  /* ========================================
+     CORNERS
+  ======================================== */
+
   --brand-radius: 12px;
 }

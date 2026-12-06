@@ -7,6 +7,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies and build output
 node_modules
 dist
 dist-ssr
@@ -17,22 +18,43 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# Environment variables
+# Frontend environment variables
 .env
 .env.*
 !.env.example
 
-# Portfolio videos (hosted separately on Cloudflare R2)
+# Backend environment variables and secrets
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Cloudflare Wrangler cache
+.wrangler/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Legacy portfolio video directory
 public/ImagesVideos/
 
 # Local planning and reference files
-Ascend Business Systems — Development roadmap.txt
+Ascend Business Systems*Development roadmap.txt
 Portfolio Order Recommendation.html
 Portfolio Order Recommendation_files/
-Website structure.txt
+Website structure.txtform-frontend-audit.txt
+.clasp.json
+.clasprc.json
+node_modules/
+dist/
+
+/form-frontend-audit.txt

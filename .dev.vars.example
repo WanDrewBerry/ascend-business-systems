@@ -1,0 +1,20 @@
+﻿# Ascend Business Systems
+# Backend environment variable template
+#
+# Copy this file to .dev.vars for local development.
+# Never commit actual credentials.
+# Configure production credentials in Cloudflare Pages.
+
+# Recruitment backend configuration
+TURNSTILE_SECRET_KEY=REPLACE_ME
+RECRUITMENT_API_SECRET=REPLACE_ME
+RECRUITMENT_API_URL=REPLACE_ME
+
+# Business Inquiries backend configuration
+CONTACT_TURNSTILE_SECRET_KEY=REPLACE_ME
+CONTACT_API_SECRET=REPLACE_ME
+CONTACT_API_URL=REPLACE_ME
+
+# Local testing only
+# Do not configure this variable in production.
+LOCAL_TEST_MODE=true
