@@ -1,10 +1,11 @@
 
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Link, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import SEO from "./components/SEO";
 
 import HomePage from "./pages/HomePage";
 
@@ -37,13 +38,13 @@ function PageLoading() {
 function App() {
   return (
     <>
-      {/* Automatically scroll to top when changing pages */}
-      <ScrollToTop />
-
+      <SEO />
       <Navbar />
 
       <main>
         <Suspense fallback={<PageLoading />}>
+          {/* Wait for lazy pages to mount before resolving their fragment links. */}
+          <ScrollToTop />
           <Routes>
             {/* Main Website Pages */}
             <Route path="/" element={<HomePage />} />
@@ -62,6 +63,18 @@ function App() {
             <Route
               path="/terms-of-service"
               element={<TermsOfServicePage />}
+            />
+            <Route
+              path="*"
+              element={
+                <section className="site-container py-20">
+                  <h1 className="text-4xl font-semibold">Page not found</h1>
+                  <p className="mt-4">The page you requested could not be found.</p>
+                  <Link className="mt-6 inline-block underline" to="/">
+                    Return to the homepage
+                  </Link>
+                </section>
+              }
             />
           </Routes>
         </Suspense>

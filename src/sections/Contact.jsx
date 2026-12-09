@@ -149,6 +149,7 @@ export default function Contact() {
 }
 
 function ContactForm({ location }) {
+  const Heading = location.pathname === "/" ? "h2" : "h1";
   const [detailsCount, setDetailsCount] = useState(0);
   const params = new URLSearchParams(location.search);
 
@@ -379,12 +380,12 @@ function ContactForm({ location }) {
             Get in Touch
           </p>
 
-          <h2 className="mb-4 text-3xl font-semibold leading-tight tracking-tight text-[#10264A] md:mb-6 md:text-5xl">
+          <Heading className="mb-4 text-3xl font-semibold leading-tight tracking-tight text-[#10264A] md:mb-6 md:text-5xl">
             Let's explore{" "}
             <span className="text-[#038DCA]">
               how we can help.
             </span>
-          </h2>
+          </Heading>
 
           <p className="mx-auto max-w-2xl text-base leading-7 text-[#626B78]">
             Whether you're facing a business challenge,
