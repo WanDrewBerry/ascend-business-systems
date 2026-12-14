@@ -126,7 +126,7 @@ export default function AboutPage() {
                 <img
                   src={teamPhoto}
                   alt="Business collaboration"
-                  className="h-87.5 w-full object-cover object-top md:h-100 lg:h-120"
+                  className="h-auto w-full md:h-100 md:object-cover md:object-top lg:h-120"
                   loading="lazy"
                   decoding="async"
                 />
@@ -337,14 +337,14 @@ export default function AboutPage() {
           <div className="grid items-center gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
 
             {/* Portrait */}
-            <div className="mx-auto w-full max-w-sm">
+            <div className="mx-auto w-full max-w-[280px] md:max-w-sm">
 
-              <div className="aspect-3/4 overflow-hidden rounded-2xl border border-[#E7E3DC] bg-[#EAF5FA]">
+              <div className="overflow-hidden rounded-2xl border border-[#E7E3DC] bg-[#EAF5FA] md:aspect-3/4">
 
                 <img
                   src={pedroPhoto}
                   alt="Pedro Echeverría"
-                  className="h-full w-full object-cover object-center"
+                  className="h-auto w-full md:h-full md:object-cover md:object-center"
                   loading="lazy"
                   decoding="async"
                 />

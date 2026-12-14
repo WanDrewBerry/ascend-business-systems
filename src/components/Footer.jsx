@@ -14,6 +14,21 @@ const contacts = [
   { label: "Careers", email: "careers@ascendbusinesssystems.com" },
 ];
 
+const socialLinks = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/ascendbusinesssystems/",
+    icon: <path d="M12 0a12 12 0 0 0-1.88 23.85v-8.38H7.08V12h3.04V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.92-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 12 0Z" />,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/ascend-business-systems/",
+    icon: (
+      <path fillRule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm3.5 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4ZM3.75 9v11.5h3.5V9Zm5.75 0v11.5H13v-5.8c0-1.55.36-3.05 2.25-3.05 1.87 0 1.9 1.76 1.9 3.15v5.7h3.5v-6.4c0-3.15-.68-5.4-4.35-5.4-1.7 0-2.85.93-3.32 1.83V9Z" />
+    ),
+  },
+];
+
 export default function Footer() {
   const establishedYear = 2023;
 
@@ -100,6 +115,29 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+
+            <nav aria-labelledby="footer-social-heading" className="mt-5">
+              <h2 id="footer-social-heading" className="text-sm font-semibold tracking-wide text-white">
+                Connect with us
+              </h2>
+              <div className="flex flex-wrap gap-x-6">
+                {socialLinks.map(({ label, href, icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ascend Business Systems on ${label} (opens in a new tab)`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-[#C3CEDD] transition-colors hover:text-[#7DD3FC] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC] md:gap-3"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0 text-[#7DD3FC]" aria-hidden="true">
+                      {icon}
+                    </svg>
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </nav>
           </section>
         </div>
 
