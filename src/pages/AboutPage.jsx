@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 
 import CTAButton from "../components/ui/CTAButton";
-import ExpandableCard from "../components/ui/ExpandableCard";
 import pedroPhoto from "../../pedro-angelo.webp";
 import teamPhoto from "../../ascend-team.webp";
 
@@ -209,15 +208,13 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <ExpandableCard title="Our Mission" contentClassName="pt-3 md:pt-0">
-                <p className="text-base leading-8 text-[#626B78]">
-                  To help businesses overcome challenges
-                  and unlock opportunities through
-                  accessible, adaptable, and practical
-                  solutions that combine technology,
-                  creativity, and the right expertise.
-                </p>
-              </ExpandableCard>
+              <p className="pt-3 md:pt-0 text-base leading-8 text-[#626B78]">
+                To help businesses overcome challenges
+                and unlock opportunities through
+                accessible, adaptable, and practical
+                solutions that combine technology,
+                creativity, and the right expertise.
+              </p>
 
             </article>
 
@@ -246,15 +243,13 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <ExpandableCard title="Our Vision" contentClassName="pt-3 md:pt-0">
-                <p className="text-base leading-8 text-[#626B78]">
-                  To become a trusted solutions partner
-                  that empowers businesses across
-                  industries to adapt, innovate, and
-                  achieve sustainable growth in an
-                  ever-changing world.
-                </p>
-              </ExpandableCard>
+              <p className="pt-3 md:pt-0 text-base leading-8 text-[#626B78]">
+                To become a trusted solutions partner
+                that empowers businesses across
+                industries to adapt, innovate, and
+                achieve sustainable growth in an
+                ever-changing world.
+              </p>
 
             </article>
 
@@ -288,7 +283,7 @@ export default function AboutPage() {
           </div>
 
           {/* Core Value Cards */}
-          <div className="grid gap-3 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid items-start md:items-stretch gap-3 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
             {coreValues.map((value) => {
               const Icon = value.icon;
@@ -296,7 +291,7 @@ export default function AboutPage() {
               return (
                 <article
                   key={value.number}
-                  className="group flex h-full flex-col rounded-2xl border border-[#E7E3DC] bg-[#FAF9F6] p-4 transition-all duration-300 md:hover:-translate-y-1 md:hover:border-[#038DCA]/40 md:hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8"
+                  className="group flex md:h-full flex-col rounded-2xl border border-[#E7E3DC] bg-[#FAF9F6] p-4 transition-all duration-300 md:hover:-translate-y-1 md:hover:border-[#038DCA]/40 md:hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8"
                 >
 
                   <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 md:grid-cols-[1fr_auto] md:items-start md:gap-0">
@@ -322,11 +317,9 @@ export default function AboutPage() {
 
                   </div>
 
-                  <ExpandableCard title={value.title} contentClassName="pt-3 md:pt-0">
-                    <p className="text-sm leading-7 text-[#626B78]">
-                      {value.description}
-                    </p>
-                  </ExpandableCard>
+                  <p className="pt-3 md:pt-0 text-sm leading-7 text-[#626B78]">
+                    {value.description}
+                  </p>
 
                 </article>
               );

@@ -1,4 +1,3 @@
-import ExpandableCard from "../components/ui/ExpandableCard";
 
 const steps = [
   {
@@ -46,7 +45,7 @@ export default function Process() {
         </div>
 
         {/* Process Steps */}
-        <div className="grid gap-4 sm:grid-cols-2 md:gap-8 lg:grid-cols-4">
+        <div className="grid items-start md:items-stretch gap-4 sm:grid-cols-2 md:gap-8 lg:grid-cols-4">
           {steps.map((step) => (
             <article
               key={step.number}
@@ -65,11 +64,9 @@ export default function Process() {
               </div>
 
               {/* Step Description */}
-              <ExpandableCard title={step.title} contentClassName="pt-3 md:pt-0">
-                <p className="text-sm leading-7 text-[#626B78]">
-                  {step.description}
-                </p>
-              </ExpandableCard>
+              <p className="pt-3 md:pt-0 text-sm leading-7 text-[#626B78]">
+                {step.description}
+              </p>
             </article>
           ))}
         </div>

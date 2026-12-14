@@ -135,18 +135,14 @@ export default function Services() {
 
                 </div>
 
-                <ExpandableCard
-                  title={service.title}
-                  className="md:flex md:flex-1 md:flex-col"
-                  contentClassName="pt-3 md:flex! md:flex-1 md:flex-col md:pt-0"
-                >
-                  {/* Description */}
-                  <p className="mb-4 text-sm leading-7 text-[#626B78] md:mb-7 md:flex-1">
-                    {service.description}
-                  </p>
+                {/* Description */}
+                <p className="mt-3 md:mt-0 text-sm leading-7 text-[#626B78] md:mb-7 md:flex-1">
+                  {service.description}
+                </p>
 
+                <ExpandableCard title={service.title}>
                   {/* Example Capabilities */}
-                  <div className="border-t border-[#E7E3DC] pt-4 md:pt-6">
+                  <div className="mt-4 md:mt-0 border-t border-[#E7E3DC] pt-4 md:pt-6">
 
                     <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#10264A]">
                       Featured Capabilities

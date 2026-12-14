@@ -12,7 +12,6 @@ import PhoneInput from "react-phone-number-input/input";
 import { getCountries, getCountryCallingCode, isPossiblePhoneNumber } from "react-phone-number-input";
 import countryLabels from "react-phone-number-input/locale/en";
 import { Link } from 'react-router-dom';
-import ExpandableCard from '../components/ui/ExpandableCard';
 import CTAButton from '../components/ui/CTAButton';
 import { ChevronDown, ArrowRight, Workflow, CodeXml, Palette, ClipboardList, BrainCircuit, ChartNoAxesCombined, Megaphone, PenTool, Cloud, ShieldCheck, BriefcaseBusiness, Headset, CheckCircle2 } from 'lucide-react';
 import { careerExpertise, engagementTypes, getPositionsByExpertise, getSkillsByExpertise, OTHER_POSITION } from '../data/careerSkills';
@@ -361,9 +360,7 @@ export default function Careers() {
                 <CheckCircle2 className="h-6 w-6 shrink-0 text-[#038DCA] md:mb-4" aria-hidden="true"/>
                 <h3 className="font-semibold">{t}</h3>
               </div>
-              <ExpandableCard title={t}>
-                <p className="mt-2 text-sm leading-6 text-[#626B78]">{d}</p>
-              </ExpandableCard>
+              <p className="mt-2 text-sm leading-6 text-[#626B78]">{d}</p>
             </article>
           ))}
         </div>
@@ -376,14 +373,12 @@ export default function Careers() {
         {careerExpertise.map(area=>{
           const Icon=icons[area.icon]||BriefcaseBusiness;
           return (
-            <article key={area.id} className="group flex h-full flex-col items-start rounded-2xl border border-[#E7E3DC] bg-white p-4 text-left transition hover:border-[#038DCA] hover:shadow-sm md:p-6">
+            <article key={area.id} className="group flex md:h-full flex-col items-start rounded-2xl border border-[#E7E3DC] bg-white p-4 text-left transition hover:border-[#038DCA] hover:shadow-sm md:p-6">
               <div className="flex items-center gap-3 md:block">
                 <Icon size={28} className="h-6 w-6 shrink-0 text-[#038DCA] md:mb-4 md:h-7 md:w-7" aria-hidden="true"/>
                 <h3 className="font-semibold">{area.category}</h3>
               </div>
-              <ExpandableCard title={area.category} className="w-full md:flex-1">
-                <p className="mt-2 text-sm leading-6 text-[#626B78] md:mb-5">{area.description}</p>
-              </ExpandableCard>
+              <p className="w-full md:flex-1 mt-2 text-sm leading-6 text-[#626B78] md:mb-5">{area.description}</p>
               <button type="button" onClick={()=>scrollToForm(area.id)} aria-label={`Apply for ${area.category}`} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-(--brand-blue-accessible) focus-visible:outline-2 focus-visible:outline-[#038DCA] md:mt-auto md:min-h-0">
                 Apply for this area <ArrowRight size={16} aria-hidden="true"/>
               </button>

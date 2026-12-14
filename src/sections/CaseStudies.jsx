@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 
 import CTAButton from "../components/ui/CTAButton";
-import ExpandableCard from "../components/ui/ExpandableCard";
 
 const solutions = [
   {
@@ -103,7 +102,7 @@ export default function CaseStudies() {
             return (
               <article
                 key={solution.number}
-                className="group flex h-full flex-col rounded-2xl border border-[#E7E3DC] bg-white p-4 transition-all duration-300 md:p-8 md:hover:-translate-y-1 md:hover:border-[#038DCA]/40 md:hover:shadow-md motion-reduce:transition-none motion-reduce:transform-none"
+                className="group flex md:h-full flex-col rounded-2xl border border-[#E7E3DC] bg-white p-4 transition-all duration-300 md:p-8 md:hover:-translate-y-1 md:hover:border-[#038DCA]/40 md:hover:shadow-md motion-reduce:transition-none motion-reduce:transform-none"
               >
 
                 {/* Icon, Number and Title */}
@@ -134,15 +133,9 @@ export default function CaseStudies() {
                 </div>
 
                 {/* Description */}
-                <ExpandableCard
-                  title={solution.title}
-                  className="flex-1"
-                  contentClassName="pt-3 md:pt-0"
-                >
-                  <p className="text-sm leading-7 text-[#626B78]">
-                    {solution.description}
-                  </p>
-                </ExpandableCard>
+                <p className="flex-1 pt-3 md:pt-0 text-sm leading-7 text-[#626B78]">
+                  {solution.description}
+                </p>
 
               </article>
             );

@@ -253,16 +253,12 @@ export default function SolutionsPage() {
                     </span>
                   </div>
 
-                  <ExpandableCard
-                    title={solution.title}
-                    className="md:flex md:flex-1 md:flex-col"
-                    contentClassName="mt-3 md:mt-0 md:flex! md:flex-1 md:flex-col"
-                  >
-                    {/* Description */}
-                    <p className="text-sm leading-7 text-[#626B78] md:text-base">
-                      {solution.description}
-                    </p>
+                  {/* Description */}
+                  <p className="mt-3 md:mt-0 text-sm leading-7 text-[#626B78] md:text-base">
+                    {solution.description}
+                  </p>
 
+                  <ExpandableCard title={solution.title}>
                     {/* Illustrative Business Needs */}
                     <div className="mt-auto">
 

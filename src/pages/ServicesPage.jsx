@@ -183,18 +183,14 @@ export default function ServicesPage() {
                     {service.title}
                   </h3>
 
-                  <ExpandableCard
-                    title={service.title}
-                    className="md:flex md:flex-1 md:flex-col"
-                    contentClassName="md:flex md:flex-1 md:flex-col"
-                  >
-                      {/* Description */}
-                      <p className="mb-4 text-sm md:mb-7 leading-7 text-[#626B78]">
-                        {service.description}
-                      </p>
+                  {/* Description */}
+                  <p className="text-sm md:mb-7 leading-7 text-[#626B78]">
+                    {service.description}
+                  </p>
 
+                  <ExpandableCard title={service.title}>
                       {/* Example Services */}
-                      <div className="mb-4 flex-1 md:mb-8">
+                      <div className="mt-4 md:mt-0 mb-4 flex-1 md:mb-8">
 
                         <h4 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#10264A]">
                           Examples of Services
@@ -383,18 +379,14 @@ export default function ServicesPage() {
                     {option.title}
                   </h3>
 
-                  <ExpandableCard
-                    title={option.title}
-                    className="md:flex md:flex-1 md:flex-col"
-                    contentClassName="md:flex md:flex-1 md:flex-col"
-                  >
-                      {/* Description */}
-                      <p className="mb-4 text-sm md:mb-7 leading-7 text-[#626B78]">
-                        {option.description}
-                      </p>
+                  {/* Description */}
+                  <p className="text-sm md:mb-7 leading-7 text-[#626B78]">
+                    {option.description}
+                  </p>
 
+                  <ExpandableCard title={option.title}>
                       {/* Features */}
-                      <ul className="mb-4 flex-1 md:mb-8 space-y-3">
+                      <ul className="mt-4 md:mt-0 mb-4 flex-1 md:mb-8 space-y-3">
 
                         {option.features.map((feature) => (
                           <li

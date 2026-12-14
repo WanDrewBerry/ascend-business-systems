@@ -4,8 +4,6 @@ import { ChevronDown } from "lucide-react";
 
 export default function ExpandableCard({
   children,
-  className = "",
-  contentClassName = "",
   expandLabel = "View details",
   collapseLabel = "Show less",
   title = "",
@@ -14,16 +12,18 @@ export default function ExpandableCard({
   const contentId = useId();
 
   return (
-    <div className={className}>
+    <>
 
       {/* Expandable Content */}
       <div
         id={contentId}
-        className={`${
-          isExpanded ? "block" : "hidden"
-        } md:block ${contentClassName}`}
+        className={`grid transition-[grid-template-rows,visibility] duration-200 motion-reduce:transition-none md:visible md:contents ${
+          isExpanded ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+        }`}
       >
-        {children}
+        <div className="min-h-0 overflow-hidden md:contents">
+          {children}
+        </div>
       </div>
 
       {/* Mobile Expand / Collapse Button */}
@@ -53,6 +53,6 @@ export default function ExpandableCard({
         />
       </button>
 
-    </div>
+    </>
   );
 }
