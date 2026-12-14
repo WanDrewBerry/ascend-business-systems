@@ -14,7 +14,7 @@ export default function Hero() {
 
         {/* Eyebrow */}
         <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-(--brand-blue-accessible) md:mb-6">
-          Your Digital Solutions Partner
+          YOUR BUSINESS GROWTH &amp; DIGITAL SOLUTIONS PARTNER
         </p>
 
         {/* Headline */}
@@ -29,16 +29,15 @@ export default function Hero() {
 
         {/* Supporting Description */}
         <p className="mt-5 max-w-3xl text-base leading-7 text-[#626B78] md:mt-7 md:text-lg md:leading-8">
-          We help businesses overcome challenges,
-          improve operations, and bring new ideas
-          to life through tailored digital solutions,
-          technology, and creative expertise.
+          Ascend Business Systems helps businesses streamline operations,
+          overcome challenges, and grow through CRM, workflow automation,
+          AI solutions, website development, and creative digital services.
         </p>
 
         <p className="mt-3 max-w-3xl text-base leading-7 text-[#626B78] md:mt-4 md:text-lg md:leading-8">
           Whatever your industry or stage of growth,
-          we start with understanding your needs
-          and exploring what's possible for your business.
+          we start by understanding your needs and delivering
+          solutions tailored to your business.
         </p>
 
         {/* Hero Actions */}

@@ -19,15 +19,15 @@ export const siteSeo = {
 
 const pages = {
   "/": [
-    "CRM & Business Automation",
-    "Ascend Business Systems helps businesses improve operations with CRM setup, workflow automation, websites, e-commerce, and tailored digital solutions.",
+    "Business & Digital Solutions",
+    "Ascend Business Systems helps businesses grow through CRM, workflow automation, AI solutions, website development, and creative digital services.",
   ],
   "/services": [
-    "CRM, Automation & Digital Services",
+    "Digital Solutions & Services",
     "Explore CRM setup, workflow automation, AI integrations, web and e-commerce development, creative production, marketing, analytics, and ongoing support.",
   ],
   "/solutions": [
-    "Business Operations & Growth Solutions",
+    "Business Solutions",
     "Find solutions to streamline operations, support growth, improve customer experiences, modernize existing systems, and bring new digital ideas to life.",
   ],
   "/about": [
@@ -35,7 +35,7 @@ const pages = {
     "Learn about the mission, vision, and values behind Ascend Business Systems and how we combine technology and creative expertise to solve business challenges.",
   ],
   "/careers": [
-    "Careers & Talent Network",
+    "Careers & Opportunities",
     "Join the Ascend Business Systems talent network and share your skills, background, and work preferences for potential future project opportunities.",
   ],
   "/contact": [
@@ -61,7 +61,12 @@ const homeStructuredData = {
       "@id": organizationId,
       name,
       url: homeUrl,
+      description: "Business growth and digital solutions partner",
       logo: siteSeo.logo,
+      sameAs: [
+        "https://www.facebook.com/ascendbusinesssystems/",
+        "https://www.linkedin.com/company/ascend-business-systems/",
+      ],
       email: siteSeo.email,
     },
     {
@@ -77,7 +82,7 @@ const homeStructuredData = {
 
 export const seoRoutes = Object.fromEntries(
   Object.entries(pages).map(([path, [heading, description]]) => {
-    const title = path === "/" ? `${name} | ${heading}` : `${heading} | ${name}`;
+    const title = path === "/" ? `${name} — ${heading}` : `${heading} — ${name}`;
     const canonical = new URL(path, origin).href;
     return [path, {
       title,

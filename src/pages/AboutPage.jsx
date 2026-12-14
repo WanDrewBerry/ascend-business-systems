@@ -125,7 +125,7 @@ export default function AboutPage() {
 
                 <img
                   src={teamPhoto}
-                  alt="Business collaboration"
+                  alt="Group portrait of the Ascend Business Systems team"
                   className="h-auto w-full md:h-100 md:object-cover md:object-top lg:h-120"
                   loading="lazy"
                   decoding="async"

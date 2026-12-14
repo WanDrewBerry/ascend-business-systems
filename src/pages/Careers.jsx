@@ -315,7 +315,7 @@ export default function Careers() {
       widget.reset();
     }
   }
-  return <main className="bg-[#FAF9F6] text-[#10264A]">
+  return <div className="bg-[#FAF9F6] text-[#10264A]">
     <section className="pb-12 pt-12 md:pb-24 md:pt-28">
       <div className="site-container">
         <p className="mb-4 md:mb-5 text-sm font-medium uppercase tracking-[0.2em] text-(--brand-blue-accessible)">Careers & Opportunities</p>
@@ -396,5 +396,5 @@ export default function Careers() {
         <button type="submit" disabled={busy || !token} className="min-h-11 w-full md:w-auto rounded-lg bg-(--brand-blue-accessible) px-7 py-3 text-sm font-semibold text-white hover:bg-(--brand-blue-accessible-hover) disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Submitting application…' : uncertain ? 'Retry same application' : 'Submit Application'}</button>
       </form>
     </section>
-  </main>;
+  </div>;
 }
