@@ -47,6 +47,87 @@ function loadTurnstile() {
   return turnstilePromise;
 }
 
+// Observe the full form width, independently of the compact widget's width.
+export function ResponsiveTurnstile({
+  sitekey, action, widgetRef, setToken, setVerificationError, failureMessage, unavailableMessage,
+}) {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!sitekey) return;
+    const container = containerRef.current;
+    let active = true;
+    let observer;
+
+    loadTurnstile().then(api => {
+      if (!active) return;
+
+      function resize() {
+        if (!active) return;
+        const width = container.getBoundingClientRect().width;
+        const size = width < 300 ? "compact" : "flexible";
+        const previous = widgetRef.current;
+        if (!width || previous?.size === size) return;
+
+        // Invalidate old callbacks synchronously, before removing the iframe.
+        widgetRef.current = null;
+        setToken("");
+        if (previous) api.remove(previous.id);
+
+        const host = document.createElement("div");
+        if (size === "compact") host.className = "mx-auto w-[150px]";
+        container.replaceChildren(host);
+
+        function update(value, error) {
+          if (widgetRef.current !== widget) return;
+          widget.token = value;
+          setToken(value);
+          if (error !== undefined) setVerificationError(error);
+        }
+
+        const widget = {
+          size,
+          token: "",
+          reset() {
+            // A request may finish after a resize replaced its widget.
+            if (widgetRef.current !== widget) return;
+            update("");
+            api.reset(widget.id);
+          },
+        };
+        widgetRef.current = widget;
+        try {
+          widget.id = api.render(host, {
+            sitekey, action, size,
+            callback: value => update(value, ""),
+            "expired-callback": () => update(""),
+            "error-callback": () => update("", failureMessage),
+          });
+        } catch {
+          update("", unavailableMessage);
+          widgetRef.current = null;
+        }
+      }
+
+      observer = new ResizeObserver(resize);
+      observer.observe(container);
+      resize();
+    }).catch(() => {
+      if (active) setVerificationError(unavailableMessage);
+    });
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+      const widget = widgetRef.current;
+      widgetRef.current = null;
+      if (widget) window.turnstile?.remove(widget.id);
+    };
+  }, [sitekey, action, widgetRef, setToken, setVerificationError, failureMessage, unavailableMessage]);
+
+  return <div ref={containerRef} className="min-w-0" />;
+}
+
 const inputClass =
   "w-full rounded-xl border border-[#E7E3DC] bg-white min-h-11 px-3 py-2.5 text-sm md:px-4 md:py-3 text-[#10264A] outline-none transition placeholder:text-[#626B78] focus:border-[#038DCA] focus:ring-2 focus:ring-[#038DCA]/10";
 
@@ -196,26 +277,10 @@ function ContactForm({ location }) {
   const submittingRef = useRef(false);
 
   const widgetRef = useRef(null);
-  const widgetId = useRef(null);
   const pendingRef = useRef(null);
   const [locked, setLocked] = useState(false);
   const [token, setToken] = useState("");
   const [verificationError, setVerificationError] = useState(() => SITE_KEY ? "" : "Verification is unavailable. Please contact us by email.");
-
-  useEffect(() => {
-    let active = true;
-    if (!SITE_KEY) return;
-    loadTurnstile().then(api => {
-      if (!active || !widgetRef.current) return;
-      widgetId.current = api.render(widgetRef.current, {
-        sitekey: SITE_KEY, action: "contact", size: "flexible",
-        callback: value => { setToken(value); setVerificationError(""); },
-        "expired-callback": () => setToken(""),
-        "error-callback": () => { setToken(""); setVerificationError("Verification failed. Please retry or refresh the page."); }
-      });
-    }).catch(() => { if (active) setVerificationError("Verification unavailable. Please refresh the page."); });
-    return () => { active = false; if (widgetId.current != null) window.turnstile?.remove(widgetId.current); widgetId.current = null; };
-  }, []);
 
   // Automatically scroll to submission feedback
   useEffect(() => {
@@ -294,7 +359,8 @@ function ContactForm({ location }) {
       document.getElementById("contactNumber")?.focus();
       return;
     }
-    if (!token) { setStatus("Please complete verification."); setStatusType("error"); return; }
+    const widget = widgetRef.current;
+    if (!token || widget?.token !== token) { setStatus("Please complete verification."); setStatusType("error"); return; }
     if (!pendingRef.current) {
       const inquiry = Object.fromEntries(formData.entries());
       Object.assign(inquiry, {
@@ -361,8 +427,8 @@ function ContactForm({ location }) {
       setLocked(true); setStatusType("error");
       setStatus("Receipt could not be confirmed. Retry the same inquiry without refreshing, or contact us by email.");
     } finally {
-      submittingRef.current = false; setIsSubmitting(false); setToken("");
-      if (widgetId.current != null) window.turnstile?.reset(widgetId.current);
+      submittingRef.current = false; setIsSubmitting(false);
+      widget.reset();
     }
   }
 
@@ -769,7 +835,15 @@ function ContactForm({ location }) {
           </fieldset>
 
           {/* Bot verification remains available for safe retries. */}
-          <div ref={widgetRef} className="min-w-0" />
+          <ResponsiveTurnstile
+            sitekey={SITE_KEY}
+            action="contact"
+            widgetRef={widgetRef}
+            setToken={setToken}
+            setVerificationError={setVerificationError}
+            failureMessage="Verification failed. Please retry or refresh the page."
+            unavailableMessage="Verification unavailable. Please refresh the page."
+          />
           {verificationError && <p role="alert" className="text-sm text-red-700">{verificationError}</p>}
           {/* Submit Button */}
           <button

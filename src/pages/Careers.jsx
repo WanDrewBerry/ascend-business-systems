@@ -1,5 +1,5 @@
 import { containsInappropriateContent, CONTENT_MODERATION_MESSAGE } from "../../shared/contentModeration.js";
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import {
   CAREERS_LIMITS,
   FORM_LIMITS,
@@ -12,6 +12,7 @@ import PhoneInput from "react-phone-number-input/input";
 import { getCountries, getCountryCallingCode, isPossiblePhoneNumber } from "react-phone-number-input";
 import countryLabels from "react-phone-number-input/locale/en";
 import { Link } from 'react-router-dom';
+import { ResponsiveTurnstile } from '../sections/Contact';
 import CTAButton from '../components/ui/CTAButton';
 import { ChevronDown, ArrowRight, Workflow, CodeXml, Palette, ClipboardList, BrainCircuit, ChartNoAxesCombined, Megaphone, PenTool, Cloud, ShieldCheck, BriefcaseBusiness, Headset, CheckCircle2 } from 'lucide-react';
 import { careerExpertise, engagementTypes, getPositionsByExpertise, getSkillsByExpertise, OTHER_POSITION } from '../data/careerSkills';
@@ -122,20 +123,6 @@ function ResumeUpload() {
   );
 }
 
-// Load Turnstile once, including when navigating between React routes.
-let turnstileLoader;
-function loadTurnstile() {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  if (!turnstileLoader) turnstileLoader = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    script.async = true;
-    script.onload = () => window.turnstile ? resolve(window.turnstile) : reject(new Error('Verification unavailable'));
-    script.onerror = () => { script.remove(); reject(new Error('Verification unavailable')); };
-    document.head.appendChild(script);
-  }).catch(error => { turnstileLoader = undefined; throw error; });
-  return turnstileLoader;
-}
 function resumeBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -165,28 +152,9 @@ export default function Careers() {
   const [applicationId, setApplicationId] = useState('');
   const [resetKey, setResetKey] = useState(0);
   const [uncertain, setUncertain] = useState(false);
-  const widgetContainer = useRef(null);
-  const widgetId = useRef(null);
+  const widgetRef = useRef(null);
   const submitting = useRef(false);
   const pending = useRef(null);
-  useEffect(() => {
-    let active = true;
-    if (!sitekey) return;
-    loadTurnstile().then(api => {
-      if (!active || !widgetContainer.current) return;
-      widgetId.current = api.render(widgetContainer.current, {
-        sitekey, action: 'careers', size: 'flexible',
-        callback: value => { setToken(value); setVerificationError(''); },
-        'expired-callback': () => setToken(''),
-        'error-callback': () => { setToken(''); setVerificationError('Verification failed. Please retry or reload the page.'); }
-      });
-    }).catch(() => { if (active) setVerificationError('Unable to load verification. Please reload the page.'); });
-    return () => {
-      active = false;
-      if (widgetId.current !== null) window.turnstile?.remove(widgetId.current);
-      widgetId.current = null;
-    };
-  }, [sitekey]);
   const phoneError = phone && (!isPossiblePhoneNumber(phone) || !isValidPhone(phone));
   const formRef = useRef(null);
   const available = getSkillsByExpertise([primary,...additional]);
@@ -226,7 +194,8 @@ export default function Careers() {
     event.preventDefault();
     if (submitting.current) return;
     setMessage(''); setApplicationId('');
-    if (!country || phoneError || !engagement.length || !token) {
+    const widget = widgetRef.current;
+    if (!country || phoneError || !engagement.length || !token || widget?.token !== token) {
       setMessage('Please complete the required fields and security verification.'); return;
     }
     const form = event.currentTarget;
@@ -252,6 +221,11 @@ export default function Careers() {
           consent: data.get('consent') === 'on', website: String(data.get('website') || ''),
           resume: { name: file.name, base64: await resumeBase64(file) }
         });
+        // Reading the resume can outlast a widget replacement or expiration.
+        if (widgetRef.current !== widget || widget.token !== token) {
+          setMessage('Please complete the required fields and security verification.');
+          return;
+        }
         const requiredFields = [
           'fullName', 'email', 'country', 'experience',
           'primaryExpertise', 'position', 'availability',
@@ -337,8 +311,8 @@ export default function Careers() {
       if (sent) setUncertain(true);
       setMessage(sent ? 'We could not confirm your submission. Verify again and retry the same application.' : 'Unable to prepare your resume. Please try again.');
     } finally {
-      submitting.current = false; setBusy(false); setToken('');
-      if (widgetId.current !== null) window.turnstile?.reset(widgetId.current);
+      submitting.current = false; setBusy(false);
+      widget.reset();
     }
   }
   return <main className="bg-[#FAF9F6] text-[#10264A]">
@@ -407,7 +381,15 @@ export default function Careers() {
         <label className="flex items-start gap-3 text-sm leading-6 text-[#626B78]"><input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0 accent-[#038DCA]"/><span>I agree to the <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-semibold text-(--brand-blue-accessible)! underline decoration-2 underline-offset-4 hover:text-[#10264A]! focus-visible:outline-2 focus-visible:outline-[#038DCA]">Privacy Policy</Link> and consent to the review and retention of my application for future opportunities. *</span></label>
         <div className="hidden" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div>
         </fieldset>
-        <div ref={widgetContainer} className="min-w-0"/>
+        <ResponsiveTurnstile
+          sitekey={sitekey}
+          action="careers"
+          widgetRef={widgetRef}
+          setToken={setToken}
+          setVerificationError={setVerificationError}
+          failureMessage="Verification failed. Please retry or reload the page."
+          unavailableMessage="Unable to load verification. Please reload the page."
+        />
         {verificationError && <p role="alert" className="text-sm text-red-700">{verificationError}</p>}
         {message && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">{message}</p>}
         {applicationId && <div role="status" className="rounded-lg bg-[#EAF5FA] p-4 text-sm text-[#10264A]"><p className="font-semibold">Application received!</p><p className="mt-2 break-all">Reference: {applicationId}</p><p className="mt-2">Thank you for joining our talent network.</p></div>}
