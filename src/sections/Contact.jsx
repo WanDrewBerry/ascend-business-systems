@@ -466,6 +466,15 @@ function ContactForm({ location }) {
             we'll explore the possibilities together.
           </p>
 
+          {location.pathname !== "/" && (
+            <p className="mx-auto mt-4 max-w-2xl text-balance text-sm leading-6 text-[#626B78]">
+              Serving businesses across the United States and worldwide.
+              <span className="block font-medium text-(--brand-blue-accessible)">
+                Remote-first. Globally connected.
+              </span>
+            </p>
+          )}
+
         </div>
 
         {/* Contact Form */}

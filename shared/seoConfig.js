@@ -62,6 +62,10 @@ const homeStructuredData = {
       name,
       url: homeUrl,
       description: "Business growth and digital solutions partner",
+      areaServed: [
+        { "@type": "Country", name: "United States" },
+        "Worldwide",
+      ],
       logo: siteSeo.logo,
       sameAs: [
         "https://www.facebook.com/ascendbusinesssystems/",

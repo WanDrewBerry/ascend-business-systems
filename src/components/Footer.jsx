@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { Mail } from "lucide-react";
+import { Globe, Mail } from "lucide-react";
 
 const legalLinks = [
   { label: "Privacy Policy", path: "/privacy-policy" },
@@ -76,6 +76,17 @@ export default function Footer() {
             <p className="mt-3 text-xs font-medium tracking-widest text-[#C3CEDD] md:mt-5">
               EST. {establishedYear}
             </p>
+
+            <section className="mt-5">
+              <h2 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-white md:gap-3">
+                <Globe size={16} className="shrink-0 text-[#7DD3FC]" aria-hidden="true" />
+                Global Service Coverage
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#C3CEDD]">
+                Serving businesses across the United States and worldwide.
+                <span className="block">Remote-first. Globally connected.</span>
+              </p>
+            </section>
           </div>
 
           <section
